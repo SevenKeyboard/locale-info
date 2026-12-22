@@ -33,7 +33,7 @@ public static partial class LocaleInfo
         if (string.IsNullOrEmpty(infoType) || !InfoTypes.TryGetValue(infoType, out uint lcType))
             return empty;
 
-        // AHK's object keys, '=' comparison, and default switch comparisons ignore case.
+        // Info type names ignore case.
         bool number = infoType[0] is 'I' or 'i';
         bool signature = infoType.Equals("FONTSIGNATURE", StringComparison.OrdinalIgnoreCase);
         if (number ? typeof(T) != typeof(uint)
@@ -80,8 +80,8 @@ public static partial class LocaleInfo
         return (T)(object)new string(data, 0, terminator < 0 ? cchData : terminator);
     }
 
-    // Preserve AHK's localeName == 0 fallback, including signed/hex/float zero,
-    // space/tab padding, and its repeated-exponent grammar. Empty is invariant.
+    // A numeric-zero locale name selects the user default, including signed/hex/float zero,
+    // space/tab padding, and repeated exponents. Empty is invariant.
     private static bool IsNumericZero(string value)
     {
         Match match = NumericZeroPattern().Match(value);

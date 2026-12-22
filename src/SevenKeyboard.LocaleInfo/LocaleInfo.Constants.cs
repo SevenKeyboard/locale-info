@@ -2,7 +2,7 @@ namespace SevenKeyboard;
 
 public static partial class LocaleInfo
 {
-    // Values and aliases from the original WinNls.h table. Query availability is gated below.
+    // Values and aliases from the WinNls.h table. Query availability is gated below.
     public const uint LOCALE_ALL = 0; // enumerate all named based locales
     public const uint LOCALE_WINDOWS = 0x00000001; // shipped locales and/or replacements for them
     public const uint LOCALE_SUPPLEMENTAL = 0x00000002; // supplemental locales only
@@ -183,7 +183,7 @@ public static partial class LocaleInfo
     private static Dictionary<string, uint> CreateInfoTypes()
     {
         var types = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase);
-        // The two nonnumeric NAME_* constants convert to zero in AHK DllCall UInt arguments.
+        // The two nonnumeric NAME_* constants are treated as zero.
         if (OSVersion.IsWindowsVistaOrGreater())
         {
             types.Add(nameof(LOCALE_ALL)[7..], LOCALE_ALL);
