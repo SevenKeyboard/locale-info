@@ -135,6 +135,14 @@ internal static unsafe class Program
             Equal(0, ret, "Unknown signature count");
             CheckZeroSignature(signature);
         }
+        const string invalidLocale = "ja-JP\0en-US";
+        Equal("", LocaleInfo.GetEx<string>(invalidLocale, "SNAME", out ret), "Embedded NUL text");
+        Equal(0, ret, "Embedded NUL text count");
+        Equal(0u, LocaleInfo.GetEx<uint>(invalidLocale, "IREADINGLAYOUT", out ret), "Embedded NUL number");
+        Equal(0, ret, "Embedded NUL number count");
+        CheckZeroSignature(LocaleInfo.GetEx<LocaleSignature>(invalidLocale, "FONTSIGNATURE", out ret));
+        Equal(0, ret, "Embedded NUL signature count");
+
         ExpectArgument(() => LocaleInfo.GetEx<int>("ja-JP", "IREADINGLAYOUT"));
         ExpectArgument(() => LocaleInfo.GetEx<object>("ja-JP", "SNAME"));
         ExpectArgument(() => LocaleInfo.GetEx<ulong>("ja-JP", "IREADINGLAYOUT"));

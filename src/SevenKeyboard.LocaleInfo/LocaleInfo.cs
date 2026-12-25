@@ -42,6 +42,9 @@ public static partial class LocaleInfo
 
         if (localeName is not null)
         {
+            // Win32 takes a NUL-terminated name and would query only the prefix.
+            if (localeName.Contains('\0'))
+                return empty;
             if (localeName.Equals("NAME_USER_DEFAULT", StringComparison.OrdinalIgnoreCase) || IsNumericZero(localeName))
                 localeName = null;
             else if (localeName.Equals("NAME_INVARIANT", StringComparison.OrdinalIgnoreCase))
